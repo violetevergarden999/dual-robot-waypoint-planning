@@ -1,0 +1,26 @@
+{
+  "target_registry_probe": {
+    "detection_range_m": 0.5,
+    "yaw_tolerance_deg": 30.0,
+    "hold_s": 0.5,
+    "pose_max_age_s": 0.2,
+    "readiness_timeout_s": 30.0,
+    "probe_timeout_s": 120.0,
+    "targets": [
+      {"id": "T1", "x": 2.1, "y": -0.5, "entity_name": "target_T1"},
+      {"id": "T2", "x": 3.9, "y": -0.9, "entity_name": "target_T2"},
+      {"id": "T3", "x": 2.1, "y": -1.4, "entity_name": "target_T3"},
+      {"id": "T4", "x": 3.0, "y": -1.8, "entity_name": "target_T4"},
+      {"id": "T5", "x": 2.1, "y": -2.3, "entity_name": "target_T5"},
+      {"id": "T6", "x": 4.0, "y": -2.8, "entity_name": "target_T6"},
+      {"id": "T7", "x": 2.0, "y": -3.1, "entity_name": "target_T7"}
+    ],
+    "probe": {
+      "robot": "robot2",
+      "target_id": "T7",
+      "x": 1.7,
+      "y": -3.1,
+      "yaw": 0.0
+    }
+  }
+}

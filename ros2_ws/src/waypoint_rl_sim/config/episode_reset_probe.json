@@ -1,0 +1,19 @@
+{
+  "episode_reset_probe": {
+    "service_timeout_s": 30.0,
+    "settle_timeout_s": 30.0,
+    "gazebo_translation_tolerance_m": 0.05,
+    "gazebo_yaw_tolerance_rad": 0.10,
+    "amcl_translation_tolerance_m": 0.20,
+    "amcl_yaw_tolerance_rad": 0.35,
+    "deleted_target_id": "T7",
+    "dirty_poses": {
+      "robot1": {"x": 0.275, "y": -0.225, "z": 0.01, "yaw": -0.40},
+      "robot2": {"x": 0.275, "y": -3.225, "z": 0.01, "yaw": 0.40}
+    },
+    "robots": [
+      {"name": "robot1", "x": 0.045, "y": 0.038, "z": 0.01, "yaw": -0.012},
+      {"name": "robot2", "x": -0.062, "y": -3.694, "z": 0.01, "yaw": -0.066}
+    ]
+  }
+}

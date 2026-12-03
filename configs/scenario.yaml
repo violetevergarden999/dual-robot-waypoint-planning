@@ -1,0 +1,96 @@
+scenario:
+  frame_id: map
+  map_yaml: assets/maps/lab_map.yaml
+  observation_size: [96, 96]
+  waypoint_count_per_robot: 10
+  episode_timeout_s: 420.0
+  waypoint_timeout_s: 60.0
+  waypoint_dwell_s: 0.8
+  waypoint_clearance_m: 0.20
+  target_detection_range_m: 0.50
+  target_yaw_tolerance_deg: 30.0
+  target_hold_s: 0.5
+  synchronized_episode_start: true
+  synchronized_waypoint_barrier: false
+
+simulation:
+  simulator: gazebo_classic
+  headless_training: true
+  robot_model_package: nav2_bringup
+  robot_sdf: worlds/waffle.model
+  fallback_robot_sdf: project_local_primitive
+  collision_radius_m: 0.12
+  wheel_separation_m: 0.22
+
+trajectory_metrics:
+  desired_edge_clearance_m: 0.18
+  smoothness_angular_scale_rps: 1.0
+  nominal_linear_speed_mps: 0.20
+  collision_source: geometric_odometry
+  nonfree_cells_include_unknown: true
+
+robots:
+  - name: robot1
+    namespace: robot1
+    initial_pose: {x: 0.045, y: 0.038, z: 0.0, yaw: -0.012}
+  - name: robot2
+    namespace: robot2
+    initial_pose: {x: -0.062, y: -3.694, z: 0.0, yaw: -0.066}
+
+targets:
+  - {id: T1, x: 2.1, y: -0.5}
+  - {id: T2, x: 3.9, y: -0.9}
+  - {id: T3, x: 2.1, y: -1.4}
+  - {id: T4, x: 3.0, y: -1.8}
+  - {id: T5, x: 2.1, y: -2.3}
+  - {id: T6, x: 4.0, y: -2.8}
+  - {id: T7, x: 2.0, y: -3.1}
+
+candidate_graph:
+  target_view_radius_m: 0.30
+  target_view_samples: 8
+  transit_spacing_m: 0.50
+  max_edge_length_m: 0.80
+  minimum_heading_support_m: 0.25
+  service_detection_range_m: 0.35
+  service_yaw_tolerance_deg: 15.0
+  expert_tail_padding: safe_nonrepeating_continuation
+
+refined_vi:
+  service_heading_margin_deg: 5.0
+  graph_profiles:
+    medium:
+      target_view_radii_m: [0.30, 0.275, 0.325]
+      target_view_sample_counts: [8, 16]
+      transit_spacings_m: [0.50, 0.35]
+      max_edge_length_m: 0.80
+    fine:
+      target_view_radii_m: [0.30, 0.275, 0.325]
+      target_view_sample_counts: [8, 16]
+      transit_spacings_m: [0.50, 0.35, 0.25]
+      max_edge_length_m: 0.80
+  solver_total_distance_weights: [0.0, 0.05, 0.10, 0.20, 0.40]
+  proxy_turn_time_s_per_rad: 1.0
+  proxy_waypoint_overhead_s: 0.8
+  proxy_total_distance_weight_s_per_m: 0.10
+  pilot_candidate_count: 4
+
+target_generalization:
+  master_seed: 20260903
+  split_counts: {train: 150, validation: 20, test: 30}
+  start_randomization: false
+  target_perturbation_radius_m: 0.30
+  target_clearance_m: 0.20
+  minimum_target_separation_m: 0.50
+  minimum_start_target_separation_m: 0.75
+  maximum_attempts_per_scenario: 5000
+
+reward:
+  target: 1.0
+  completion_bonus: 3.0
+  remaining_target_timeout: -1.0
+  failure: -10.0
+  normalized_time: -1.0
+  normalized_length: -0.5
+  normalized_clearance: -1.0
+  normalized_smoothness: -0.25

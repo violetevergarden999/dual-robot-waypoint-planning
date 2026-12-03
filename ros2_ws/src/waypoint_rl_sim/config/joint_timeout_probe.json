@@ -1,0 +1,9 @@
+{
+  "joint_timeout_probe": {
+    "episode_timeout_s": 5.0,
+    "waypoint_count": 10,
+    "dwell_s": 0.5,
+    "waypoint_timeout_s": 60.0,
+    "wall_timeout_s": 60.0
+  }
+}
